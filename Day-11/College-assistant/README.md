@@ -4,6 +4,8 @@
 
 **An Interactive 3D Light/Dark-Mode AI Knowledge Portal & Adaptive RAG System for Sri Vasavi Engineering College (SVEC)**
 
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Open_SVEC_Assistant-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://gen-ai-testing-training-2026-2027-eenilqew4xmjinfmxzevb6.streamlit.app/)
+
 ![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.69%2B-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Vector_Store-SQLite_TF--IDF-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
@@ -15,6 +17,8 @@
 ![SVEC](https://img.shields.io/badge/SVEC-Silver_Jubilee_2001--2026-D97706?style=for-the-badge)
 
 *Built for **Sri Vasavi Engineering College**, Pedatadepalli, Tadepalligudem – 534101, Andhra Pradesh (NAAC 'A' Grade · UGC Autonomous · AICTE Approved · JNTU Kakinada).*
+
+**🌐 Live App:** <https://gen-ai-testing-training-2026-2027-eenilqew4xmjinfmxzevb6.streamlit.app/>
 
 </div>
 
@@ -750,6 +754,8 @@ uv run python -m evals.run_eval --lang te --models openai/gpt-oss-120b
 ---
 
 ## 11.5 Deployment Guide — Streamlit Community Cloud (Free)
+
+> **🚀 Live Production App:** [https://gen-ai-testing-training-2026-2027-eenilqew4xmjinfmxzevb6.streamlit.app/](https://gen-ai-testing-training-2026-2027-eenilqew4xmjinfmxzevb6.streamlit.app/)
 
 ```mermaid
 flowchart LR
