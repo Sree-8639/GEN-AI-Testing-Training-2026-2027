@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import sys
 import time
@@ -2022,6 +2023,16 @@ def _render_benchmarks_tab() -> None:
                 )
 
 
+def _sync_streamlit_secrets_to_env() -> None:
+    """Expose top-level Streamlit Community Cloud secrets in os.environ."""
+    try:
+        for key, value in st.secrets.items():
+            if isinstance(value, str) and key not in os.environ:
+                os.environ[key] = value
+    except Exception:
+        pass
+
+
 def main() -> None:
     st.set_page_config(
         page_title="SVEC College Assistant",
@@ -2029,6 +2040,7 @@ def main() -> None:
         layout="wide",
         initial_sidebar_state="expanded",
     )
+    _sync_streamlit_secrets_to_env()
     _init_session_state()
     st.markdown(build_theme_css(st.session_state.theme_mode), unsafe_allow_html=True)
 
