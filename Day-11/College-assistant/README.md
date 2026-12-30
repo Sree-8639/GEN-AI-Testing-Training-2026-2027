@@ -390,13 +390,14 @@ Every file in the repository is listed below along with its exact size, role, ke
 - **Follow-Up Generator**: `_suggest_follow_ups()` suggests 3 context-aware, concise, non-repeating next questions excluding anything already asked in the current chat history.
 
 #### `app/streamlit_app.py` — Premium 3D Light/Dark Portal
-- **Dynamic Theme Engine (`THEME_TOKENS` & `build_theme_css`)**: Injects theme-aware CSS variables for **Obsidian 3D Dark** (`"dark"`) and **Pearl 3D Light** (`"light"`), styling canvas radial meshes, dot-grid background, frosted glass header, sidebar, 3D hero slab, KPI cubes, chat bubbles, buttons, inputs, expanders, metrics, tabs, and profile cards.
-- **3D Orbital SVEC Crest**: Pure GPU-accelerated CSS 3D transform rings rotating around a glowing gold-rimmed `SVEC 2001–26` core — zero external JS CDN required.
+- **Dynamic Theme Engine (`THEME_TOKENS` & `build_theme_css`)**: Injects theme-aware CSS variables for **Obsidian 3D Dark** (`"dark"`) and **Pearl 3D Light** (`"light"`), styling canvas radial meshes, dot-grid background, frosted glass header, sidebar, 3D hero slab, KPI cubes, chat bubbles, buttons, inputs, React Aria dropdowns, expanders, metrics, tabs, and profile cards.
+- **Full Responsiveness**: Adaptive `@media` breakpoints for tablets (`≤ 1024px`), phones (`≤ 768px`), and small phones (`≤ 480px`) with auto-wrapping KPI/starter/HOD cards and touch-friendly controls.
 - **Top Toolbar**: Live branding strip + one-click **🌙 Dark / ☀️ Light** segmented toggle.
-- **Three Interactive Views**:
-  1. `💬 Chat Assistant`: 8 clickable 3D starter cards, live streaming (`st.write_stream`), mode/latency/model/source pills, expandable evidence bars, feedback buttons, wrapping follow-up pills, safe error handling.
-  2. `📚 Knowledge Explorer`: Degree filter + live search + **Quick Tuition Fee Estimator**; searchable 3D **Leadership & HOD Directory** cards with gradient monogram avatars and *"Ask assistant about..."* deep-jump button; **Society & Contact** view; **Raw Chunks & `.txt` Upload** with safe filename sanitization and instant index rebuild.
-  3. `🔍 RAG Inspector`: Live retrieval sandbox displaying Top-K matched sections, exact cosine-similarity scores, progress bars, and snippet previews without making an LLM call.
+- **Four Interactive Views**:
+  1. `💬 Chat Assistant`: 8 clickable starter cards, live streaming (`st.write_stream`), text + live voice mic + multi-format file attachments (PDF, DOCX, XLSX, PPTX, CSV, Audio, Video), live website links, neural TTS **Read aloud**, mode/latency/model/source pills, expandable evidence bars, feedback buttons, and non-repeating follow-ups.
+  2. `📚 Knowledge Explorer`: Degree filter + live search + **Quick Tuition Fee Estimator**; searchable 3D **Leadership & HOD Directory** cards with gradient monogram avatars and *"Ask assistant about..."* deep-jump button; **Society & Contact** view; **Upload & Raw Chunks** with multi-format upload, OCR status, and live SVEC website sync.
+  3. `🔍 RAG Inspector`: Live retrieval sandbox comparing `hybrid_rrf`, `hybrid_dense`, and `tfidf` rankings and cosine-similarity scores without making an LLM call.
+  4. `📊 Benchmarks`: Interactive accuracy and latency charts rendered directly from `evals/results.json`.
 
 #### `tests/test_ingestion.py` & `tests/test_rag.py` — Automated Verification Suite
 - Covers ingestion ordering, empty-directory validation, overview parsing/deduplication, vector persistence, synonym ranking (ensuring `"courses"` ranks `"Engineering programs are offered."` first), unrelated-history isolation, follow-up propagation, repeated-table deduplication, Groq key auto-detection inside `XAI_API_KEY`, xAI Responses API contract, and OpenAI-compatible invoke/stream behavior.
@@ -407,9 +408,11 @@ Every file in the repository is listed below along with its exact size, role, ke
 
 ### 5.1 Hybrid Word + Character N-Gram Feature Extraction
 
-For any normalized (case-folded) text $x$, word tokens $W(x)$ are extracted using Unicode regex `\w+`. Each word $w \in W(x)$ is padded with boundary markers $\hat{w} = \text{\textasciicircum} w \text{\$}$, and all character 3-grams and 4-grams are added alongside whole words:
+For any normalized (case-folded) text $x$, word tokens $W(x)$ are extracted using Unicode regex `\w+`. Each word $w \in W(x)$ is padded with boundary markers `^` (start) and `$` (end) to form $\hat{w}$, and all character 3-grams and 4-grams are added alongside whole words:
 
-$$F(x) = \text{Counter}\Bigl(W(x) \;\cup\; \bigcup_{w \in W(x)} \bigl\{\,\text{char:}\hat{w}_{i:i+n} \;\big|\; n \in \{3,4\},\; 0 \le i \le |\hat{w}| - n\,\bigr\}\Bigr)$$
+```math
+F(x) = \operatorname{Counter}\left(W(x) \cup \bigcup_{w \in W(x)} \left\{\text{char:}\hat{w}_{i:i+n} \;\middle|\; n \in \{3,4\},\; 0 \le i \le |\hat{w}| - n\right\}\right)
+```
 
 This allows exact word matching **plus** robustness to pluralization, suffixes, abbreviations, and minor spelling variations (e.g., `engineering` vs `engineers`, `placement` vs `placements`).
 
@@ -417,17 +420,21 @@ This allows exact word matching **plus** robustness to pluralization, suffixes, 
 
 To prevent synonym noise from outweighing the user's actual words, direct query features receive weight $1.0$ while newly expanded domain synonyms receive weight $\alpha = 0.35$:
 
-$$\mathrm{tf}_{\mathrm{query}}(t) = \begin{cases}
-f_{\mathrm{raw}}(t) & \text{if } t \in F(q) \\
-\alpha \cdot f_{\mathrm{syn}}(t) & \text{if } t \notin F(q) \text{ and } t \in F(q_{\mathrm{syn}}) \\
+```math
+\operatorname{tf}_{\text{query}}(t) = \begin{cases}
+f_{\text{raw}}(t) & \text{if } t \in F(q) \\
+\alpha \cdot f_{\text{syn}}(t) & \text{if } t \notin F(q) \text{ and } t \in F(q_{\text{syn}}) \\
 0 & \text{otherwise}
-\end{cases}, \qquad \alpha = 0.35$$
+\end{cases}, \qquad \alpha = 0.35
+```
 
 ### 5.3 Smoothed Inverse Document Frequency (IDF)
 
-Over a corpus of $N$ deduplicated chunks, where $\mathrm{df}(t)$ is the number of chunks containing feature $t$:
+Over a corpus of $N$ deduplicated chunks, where $\operatorname{df}(t)$ is the number of chunks containing feature $t$:
 
-$$\mathrm{IDF}(t) = \ln\!\left(\frac{N + 1}{\mathrm{df}(t) + 1}\right) + 1$$
+```math
+\operatorname{IDF}(t) = \ln\left(\frac{N + 1}{\operatorname{df}(t) + 1}\right) + 1
+```
 
 Adding $1$ to numerator, denominator, and the logarithm prevents division by zero and ensures tokens appearing in every chunk still carry a positive baseline weight of $1$.
 
@@ -435,13 +442,17 @@ Adding $1$ to numerator, denominator, and the logarithm prevents division by zer
 
 Each token $t$ in document $d$ (or query $q$) is mapped to its TF-IDF weight:
 
-$$w(t, d) = \mathrm{tf}(t, d) \cdot \mathrm{IDF}(t)$$
+```math
+w(t, d) = \operatorname{tf}(t, d) \cdot \operatorname{IDF}(t)
+```
 
 ### 5.5 Cosine Similarity Score
 
 Similarity between weighted query vector $\mathbf{q}$ and chunk vector $\mathbf{d}$ is computed using numerically accurate compensated summation (`math.fsum`):
 
-$$\cos(\mathbf{q}, \mathbf{d}) = \frac{\sum_{t \in \mathbf{q} \cap \mathbf{d}} q_t \cdot d_t}{\|\mathbf{q}\|_2 \cdot \|\mathbf{d}\|_2} = \frac{\sum_{t \in \mathbf{q} \cap \mathbf{d}} q_t \cdot d_t}{\sqrt{\sum_{t \in \mathbf{q}} q_t^2} \;\cdot\; \sqrt{\sum_{t \in \mathbf{d}} d_t^2}}$$
+```math
+\cos(\mathbf{q}, \mathbf{d}) = \frac{\sum_{t \in \mathbf{q} \cap \mathbf{d}} q_t \cdot d_t}{\|\mathbf{q}\|_2 \cdot \|\mathbf{d}\|_2} = \frac{\sum_{t \in \mathbf{q} \cap \mathbf{d}} q_t \cdot d_t}{\sqrt{\sum_{t \in \mathbf{q}} q_t^2} \cdot \sqrt{\sum_{t \in \mathbf{d}} d_t^2}}
+```
 
 If $\|\mathbf{q}\|_2 = 0$ or $\|\mathbf{d}\|_2 = 0$, similarity is defined as $0$.
 
@@ -449,13 +460,17 @@ If $\|\mathbf{q}\|_2 = 0$ or $\|\mathbf{d}\|_2 = 0$, similarity is defined as $0
 
 If any direct query token $w$ with length $|w| \ge 3$ appears inside the chunk's semantic section title $S(d)$, the final score receives a bounded boost $\beta = 0.08$:
 
-$$s_{\mathrm{final}}(q, d) = \min\!\Bigl(1.0,\; \cos(\mathbf{q}, \mathbf{d}) + \beta \cdot \mathbb{I}\bigl[\exists w \in W(q),\; |w| \ge 3,\; w \in S(d)\bigr]\Bigr)$$
+```math
+s_{\text{final}}(q, d) = \min\left(1.0,\; \cos(\mathbf{q}, \mathbf{d}) + \beta \cdot \mathbb{I}\left[\exists w \in W(q),\; |w| \ge 3,\; w \in S(d)\right]\right)
+```
 
 ### 5.7 Adaptive Full-KB vs Strict RAG Routing Rule
 
-Let $C_{\mathrm{total}} = \sum_{d \in \mathcal{D}} |d|$ be the total deduplicated knowledge base character length ($14{,}392$ chars for the default corpus), $H$ the number of non-zero retrieved hits, and $s_{\max} = \max_{d} s_{\mathrm{final}}(q, d)$. In `auto` mode:
+Let $C_{\text{total}}$ be the total deduplicated knowledge base character length ($14{,}392$ chars for the base corpus), $H$ the number of non-zero retrieved hits, and $s_{\text{raw}}$ the unnormalized top-1 TF-IDF similarity score. In `auto` mode:
 
-$$\mathrm{UseFullKB}(q) = \bigl(C_{\mathrm{total}} \le 28{,}000\bigr) \;\land\; \bigl(\mathrm{IsBroad}(q) \;\lor\; H < 2 \;\lor\; s_{\max} < 0.30\bigr)$$
+```math
+\operatorname{UseFullKB}(q) = (C_{\text{total}} \le 28000) \land (\operatorname{IsBroad}(q) \lor H < 2 \lor s_{\text{raw}} < 0.30)
+```
 
 This guarantees broad aggregations (e.g., total seat intake across 10 B.Tech branches) and low-overlap paraphrases never drop relevant facts, while scaling cleanly back to Top-K RAG if a large corpus exceeds $28{,}000$ characters.
 
@@ -463,7 +478,9 @@ This guarantees broad aggregations (e.g., total seat intake across 10 B.Tech bra
 
 To decide whether to reuse the persisted SQLite index or rebuild it, the system computes:
 
-$$h = \mathrm{SHA256}\!\left(\texttt{"tfidf-word-char-section-v2"} \;\|\; \texttt{"1400:150"} \;\|\; \bigoplus_{i=1}^{N} \bigl(|c_i| \,\|\, c_i \,\|\, |u_i| \,\|\, u_i \,\|\, |s_i| \,\|\, s_i\bigr)\right)$$
+```math
+h = \operatorname{SHA256}\left(\text{"tfidf-word-char-section-v2"} \,\|\, \text{"1400:150"} \,\|\, \bigoplus_{i=1}^{N} (|c_i| \,\|\, c_i \,\|\, |u_i| \,\|\, u_i \,\|\, |s_i| \,\|\, s_i)\right)
+```
 
 where $c_i$, $u_i$, and $s_i$ are UTF-8 encoded content, source filename, and section title bytes for chunk $i$, each length-prefixed as an 8-byte big-endian integer.
 
@@ -471,7 +488,9 @@ where $c_i$, $u_i$, and $s_i$ are UTF-8 encoded content, source filename, and se
 
 For any selected program $p$ with annual tuition fee $F_p$ (in INR) and duration $Y_p$ (in years):
 
-$$\text{Total Tuition}(p) = F_p \times Y_p$$
+```math
+\text{Total Tuition}(p) = F_p \times Y_p
+```
 
 *(Covers listed annual tuition only; hostel, transport, and exam fees are not present in the source corpus.)*
 
@@ -479,15 +498,21 @@ $$\text{Total Tuition}(p) = F_p \times Y_p$$
 
 When `strategy="hybrid_rrf"` or `"hybrid_dense"` is selected, the retriever fuses multiple independent ranked lists $\mathcal{R}$ (Combined TF-IDF, Word-Only TF-IDF, Character N-Gram TF-IDF, and optional Dense Embeddings from `sentence-transformers` or an OpenAI-compatible `/embeddings` API):
 
-$$\mathrm{RRF}(d) = \sum_{r \in \mathcal{R}} \frac{1}{k_0 + \mathrm{rank}_r(d)}, \qquad k_0 = 60$$
+```math
+\operatorname{RRF}(d) = \sum_{r \in \mathcal{R}} \frac{1}{k_0 + \operatorname{rank}_r(d)}, \qquad k_0 = 60
+```
 
-where $\mathrm{rank}_r(d) \in \{1, 2, \dots\}$ is the 1-indexed position of chunk $d$ inside rank list $r$. For display bars, scores are normalized by the maximum achievable fusion score:
+where $\operatorname{rank}_r(d) \in \{1, 2, \dots\}$ is the 1-indexed position of chunk $d$ inside rank list $r$. For display bars, scores are normalized by the maximum achievable fusion score:
 
-$$\widetilde{\mathrm{RRF}}(d) = \min\!\left(1.0,\; \frac{\mathrm{RRF}(d)}{|\mathcal{R}| \,/\, (k_0 + 1)}\right)$$
+```math
+\widetilde{\operatorname{RRF}}(d) = \min\left(1.0,\; \frac{\operatorname{RRF}(d)}{|\mathcal{R}| / (k_0 + 1)}\right)
+```
 
 Dense embedding cosine similarity (when enabled via `EMBEDDING_API_KEY` or `uv sync --extra embeddings` + `EMBEDDING_BACKEND=local`) is cached persistently in SQLite's `dense_vectors` table:
 
-$$\cos_{\mathrm{dense}}(\mathbf{e}_q, \mathbf{e}_d) = \frac{\mathbf{e}_q \cdot \mathbf{e}_d}{\|\mathbf{e}_q\|_2 \, \|\mathbf{e}_d\|_2}$$
+```math
+\cos_{\text{dense}}(\mathbf{e}_q, \mathbf{e}_d) = \frac{\mathbf{e}_q \cdot \mathbf{e}_d}{\|\mathbf{e}_q\|_2 \cdot \|\mathbf{e}_d\|_2}
+```
 
 ---
 
