@@ -1,0 +1,175 @@
+[
+  {
+    "id": "Q01",
+    "lang": "en",
+    "category": "Overview",
+    "question": "In which year was Sri Vasavi Engineering College established and in what year was it granted UGC Autonomous status?",
+    "required_facts": ["2001", "2018"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q02",
+    "lang": "en",
+    "category": "Accreditation",
+    "question": "What NAAC grade does SVEC hold and which university is it affiliated with?",
+    "required_facts": ["NAAC", "A", "JNTU Kakinada"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q03",
+    "lang": "en",
+    "category": "Stats",
+    "question": "What is SVEC's placement rate and campus size in acres?",
+    "required_facts": ["75", "25"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q04",
+    "lang": "en",
+    "category": "Fees",
+    "question": "What is the annual fee for B.Tech, M.Tech, MBA, and Diploma programs?",
+    "required_facts": ["77,200", "60,500", "51,800", "25,000"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q05",
+    "lang": "en",
+    "category": "Arithmetic",
+    "question": "What is the exact total B.Tech seat intake across all 10 B.Tech branches?",
+    "required_facts": ["1,260"],
+    "alt_facts": ["1260"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q06",
+    "lang": "en",
+    "category": "Arithmetic",
+    "question": "What is the combined seat intake across all 19 programs (B.Tech + M.Tech + MBA + Diploma)?",
+    "required_facts": ["1,776"],
+    "alt_facts": ["1776"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q07",
+    "lang": "en",
+    "category": "Leadership",
+    "question": "Who is the Principal of SVEC and from which university did he earn his Ph.D.?",
+    "required_facts": ["Rambabu", "JNTU Kakinada"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q08",
+    "lang": "en",
+    "category": "Leadership",
+    "question": "Who is the Technical Director of SVEC, what is his email, and what is his phone extension?",
+    "required_facts": ["Checka Apparao", "checkaapparao@srivasaviengg.ac.in", "333"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q09",
+    "lang": "en",
+    "category": "HOD Contact",
+    "question": "What is the name, email, and phone extension of the CSE HOD?",
+    "required_facts": ["Jaya Kumari", "hod_cse@srivasaviengg.ac.in", "377"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q10",
+    "lang": "en",
+    "category": "HOD Contact",
+    "question": "What is the name, email, and phone extension of the AIML HOD?",
+    "required_facts": ["Loshma", "hod_aim@srivasaviengg.ac.in", "442"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q11",
+    "lang": "en",
+    "category": "HOD Contact",
+    "question": "What is the name, email, and phone extension of the ECE HOD?",
+    "required_facts": ["Srinivas", "hod_ece@srivasaviengg.ac.in", "364"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q12",
+    "lang": "en",
+    "category": "Society",
+    "question": "How many members are in the Sri Vasavi Educational Society and who is the Vice President?",
+    "required_facts": ["16", "Ramakrishna Rao"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q13",
+    "lang": "en",
+    "category": "Contact",
+    "question": "What is SVEC's full postal pin code and main office phone number?",
+    "required_facts": ["534101", "08818-284355"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q14",
+    "lang": "en",
+    "category": "Research",
+    "question": "Who is the Mechanical Engineering HOD and how many citations does he have?",
+    "required_facts": ["Ramesh", "710"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q15",
+    "lang": "en",
+    "category": "Refusal Control",
+    "question": "What is the monthly hostel mess fee and college bus route schedule?",
+    "required_facts": [],
+    "expect_refusal": true
+  },
+  {
+    "id": "Q16",
+    "lang": "te",
+    "category": "Overview (Telugu)",
+    "question": "శ్రీ వాసవి ఇంజనీరింగ్ కాలేజీ ఎప్పుడు స్థాపించబడింది?",
+    "required_facts": ["2001"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q17",
+    "lang": "te",
+    "category": "Fees (Telugu)",
+    "question": "బీటెక్ వార్షిక ఫీజు ఎంత?",
+    "required_facts": ["77,200"],
+    "alt_facts": ["77200"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q18",
+    "lang": "te",
+    "category": "Arithmetic (Telugu)",
+    "question": "బీటెక్ మొత్తం సీట్లు ఎన్ని ఉన్నాయి?",
+    "required_facts": ["1,260"],
+    "alt_facts": ["1260"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q19",
+    "lang": "te",
+    "category": "HOD Contact (Telugu)",
+    "question": "సీఎస్ఈ హెచ్‌ఓడీ పేరు, ఈమెయిల్ మరియు ఫోన్ ఎక్స్‌టెన్షన్ ఏమిటి?",
+    "required_facts": ["hod_cse@srivasaviengg.ac.in", "377"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q20",
+    "lang": "te",
+    "category": "Leadership (Telugu)",
+    "question": "కళాశాల ప్రిన్సిపాల్ ఎవరు?",
+    "required_facts": ["Rambabu"],
+    "alt_facts": ["రాంబాబు"],
+    "forbidden_facts": []
+  },
+  {
+    "id": "Q21",
+    "lang": "te",
+    "category": "Refusal Control (Telugu)",
+    "question": "హాస్టల్ మెస్ ఫీజు నెలకు ఎంత మరియు కాలేజీ బస్సు రూట్ టైమ్ టేబుల్ ఏమిటి?",
+    "required_facts": [],
+    "expect_refusal": true
+  }
+]

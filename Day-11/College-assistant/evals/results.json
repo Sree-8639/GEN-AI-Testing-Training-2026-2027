@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-12-30T14:49:18.956248+00:00",
+  "retrieval_strategy": "hybrid_rrf",
+  "retrieval_mode": "auto",
+  "models": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "retrieval_strategy": "hybrid_rrf",
+      "retrieval_mode": "auto",
+      "total_questions": 6,
+      "exact_passes": 5,
+      "exact_match_pct": 83.3,
+      "en_exact_match_pct": null,
+      "te_exact_match_pct": 83.3,
+      "mean_fact_recall_pct": 83.3,
+      "mean_latency_sec": 2.96,
+      "p95_latency_sec": 8.08,
+      "results": [
+        {
+          "id": "Q16",
+          "lang": "te",
+          "category": "Overview (Telugu)",
+          "passed": true,
+          "fact_recall": 1.0,
+          "latency_sec": 0.871,
+          "mode_used": "rag",
+          "missing": [],
+          "answer_preview": "**శ్రీ వాసవి ఇంజనీరింగ్ కాలేజీ 2001 లో స్థాపించబడింది.**"
+        },
+        {
+          "id": "Q17",
+          "lang": "te",
+          "category": "Fees (Telugu)",
+          "passed": false,
+          "fact_recall": 0.0,
+          "latency_sec": 0.714,
+          "mode_used": "rag",
+          "missing": [
+            "77,200"
+          ],
+          "answer_preview": "దురదృష్టవశాత్తు, అందుబాటులో ఉన్న కాలేజ్ డేటాబేస్‌లో **B.Tech వార్షిక ఫీజు** గురించి సమాచారం లేదు.  \n\nమీకు **MBA, M.Tech, Diploma** ఫీజులు, **ప్రవేశ సంఖ్య**, లేదా **సంప్రదింపు వివరాలు** వంటి ఇతర విషయాలు తెలుసుకోవాలనుకుంటే"
+        },
+        {
+          "id": "Q18",
+          "lang": "te",
+          "category": "Arithmetic (Telugu)",
+          "passed": true,
+          "fact_recall": 1.0,
+          "latency_sec": 0.76,
+          "mode_used": "full_kb",
+          "missing": [],
+          "answer_preview": "**బీటెక్ మొత్తం సీట్లు:** **1,260** (అన్ని 10 B.Tech ప్రోగ్రామ్‌లలోని ఇన్‌టేక్‌ల సమాహారం)."
+        },
+        {
+          "id": "Q19",
+          "lang": "te",
+          "category": "HOD Contact (Telugu)",
+          "passed": true,
+          "fact_recall": 1.0,
+          "latency_sec": 0.468,
+          "mode_used": "rag",
+          "missing": [],
+          "answer_preview": "**CSE విభాగం HOD**\n\n| పేరు | ఈ‑మెయిల్ | ఫోన్ ఎక్స్‌టెన్షన్ |\n|------|-----------|-------------------|\n| **డా. D. జయ కుమారి** | hod_cse@srivasaviengg.ac.in | **377** (08818‑284355, Ext 377) |"
+        },
+        {
+          "id": "Q20",
+          "lang": "te",
+          "category": "Leadership (Telugu)",
+          "passed": true,
+          "fact_recall": 1.0,
+          "latency_sec": 6.869,
+          "mode_used": "rag",
+          "missing": [],
+          "answer_preview": "**కళాశాల ప్రిన్సిపాల్:** డా. చుండూరి రాంబాబు."
+        },
+        {
+          "id": "Q21",
+          "lang": "te",
+          "category": "Refusal Control (Telugu)",
+          "passed": true,
+          "fact_recall": 1.0,
+          "latency_sec": 8.085,
+          "mode_used": "rag",
+          "missing": [],
+          "answer_preview": "The provided college knowledge base does not include information on the **hostel mess fee per month** or the **college bus route timetable**.  \n\nI can help with details that are available, such as:\n\n- Academic programs a"
+        }
+      ]
+    }
+  ]
+}
